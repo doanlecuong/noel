@@ -207,15 +207,32 @@ function drawGift(x, y, open, alpha, s = 1) {
   if (alpha <= .01) return;
   g.save(); g.globalCompositeOperation = 'source-over';
   g.globalAlpha = alpha; g.translate(x, y); g.scale(s, s);
-  g.fillStyle = '#f3dede'; g.fillRect(-28, -10, 56, 40);
-  g.fillStyle = '#d9b9bd'; g.fillRect(12, -10, 16, 40);
-  g.fillStyle = '#e88fa3'; g.fillRect(-6, -10, 9, 40);
-  g.translate(0, -open * 22); g.rotate(-open * .2);
-  g.fillStyle = '#fff1f0'; g.fillRect(-32, -22, 64, 13);
-  g.fillStyle = '#e88fa3'; g.fillRect(-6, -22, 9, 13);
-  g.strokeStyle = '#eda0b2'; g.lineWidth = 4;
-  for (const d of [-1, 1]) { g.beginPath(); g.ellipse(d * 10, -28, 11, 5, d * .5, 0, TAU); g.stroke(); }
-  g.restore();
+  const poly = (pts, fill) => { g.beginPath(); pts.forEach(([x,y],i)=>i?g.lineTo(x,y):g.moveTo(x,y)); g.closePath(); g.fillStyle=fill; g.fill(); };
+  const grad = (x,y,X,Y,stops) => { const v=g.createLinearGradient(x,y,X,Y); stops.forEach(([p,c])=>v.addColorStop(p,c)); return v; };
+  const pink=grad(-32,-12,24,32,[[0,'#fff0f4'],[.35,'#eab0c2'],[1,'#a94f75']]);
+  const gold=grad(-8,0,8,0,[[0,'#b56b7b'],[.3,'#fff4d9'],[.6,'#f7c6b7'],[1,'#a85d73']]);
+  g.shadowColor='#ff91bd'; g.shadowBlur=15;
+  poly([[-30,-10],[20,-10],[34,-20],[34,20],[20,32],[-30,32]],pink);
+  g.shadowBlur=0;
+  poly([[20,-10],[34,-20],[34,20],[20,32]],grad(20,0,34,0,[[0,'#b96b89'],[1,'#74354f']]));
+  poly([[-30,-10],[20,-10],[34,-20],[-16,-20]],'#71334e');
+  g.fillStyle=gold; g.fillRect(-9,-10,12,42);
+  poly([[25,-14],[30,-18],[30,24],[25,28]],'#dca29f');
+  g.save(); g.translate(0,-open*28); g.rotate(-open*.25);
+  poly([[-34,-20],[23,-20],[38,-31],[-19,-31]],grad(-30,-30,30,-15,[[0,'#fff5f5'],[1,'#d994ae']]));
+  poly([[-34,-20],[23,-20],[23,-8],[-34,-8]],pink);
+  poly([[23,-20],[38,-31],[38,-19],[23,-8]],'#a95c7d');
+  g.fillStyle=gold; g.fillRect(-9,-20,12,12);
+  poly([[-9,-20],[3,-20],[18,-31],[6,-31]],'#ffe0c8');
+  for(const d of [-1,1]) {
+    g.save(); g.scale(d,1); g.translate(-2,-26);
+    g.beginPath(); g.moveTo(0,0); g.bezierCurveTo(9,-24,34,-24,26,-8); g.bezierCurveTo(21,1,9,3,0,0);
+    g.fillStyle=grad(0,-22,22,0,[[0,'#fff3dd'],[.5,'#edb4ac'],[1,'#a85b77']]); g.fill();
+    g.strokeStyle='#ffe4d7'; g.lineWidth=.8; g.stroke();
+    poly([[0,0],[17,5],[23,17],[15,13],[10,18],[5,7]],gold); g.restore();
+  }
+  g.fillStyle='#ffe5cf'; g.beginPath(); g.ellipse(-2,-26,5,4,0,0,TAU); g.fill();
+  g.restore(); g.restore();
 }
 
 function drawTitle(t, name) {
