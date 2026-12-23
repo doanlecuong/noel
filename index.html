@@ -309,16 +309,16 @@ const audio = new Audio();
 if (typeof NHAC !== 'undefined') audio.src = NHAC;     // nhạc nền trong file nhac.js
 let raf, recorder, actx, out;
 
-const audio = new Audio();
+//const audio = new Audio();
 // nhac.js có thể chứa một bài hoặc danh sách bài: mỗi lần mở chọn ngẫu nhiên, không trùng lần trước
-const SONGS = (typeof NHAC === 'undefined' ? [] : [].concat(NHAC)).concat(window.BAI_THEM || []);
-if (SONGS.length) {
-  let last = -1, i = 0;
-  try { last = Number(localStorage.getItem('baiTruoc') ?? -1); } catch {}
-  do i = Math.random() * SONGS.length | 0; while (SONGS.length > 1 && i === last);
-  try { localStorage.setItem('baiTruoc', i); } catch {}
-  audio.src = SONGS[i];
-}
+//const SONGS = (typeof NHAC === 'undefined' ? [] : [].concat(NHAC)).concat(window.BAI_THEM || []);
+//if (SONGS.length) {
+  //let last = -1, i = 0;
+  //try { last = Number(localStorage.getItem('baiTruoc') ?? -1); } catch {}
+  //do i = Math.random() * SONGS.length | 0; while (SONGS.length > 1 && i === last);
+  //try { localStorage.setItem('baiTruoc', i); } catch {}
+  //audio.src = SONGS[i];
+//}
 
 
 
