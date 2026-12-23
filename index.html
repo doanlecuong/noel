@@ -305,9 +305,9 @@ function frame(t) {
   drawPhotos(t);
 }
 
-//const audio = new Audio();
-//if (typeof NHAC !== 'undefined') audio.src = NHAC;     // nhạc nền trong file nhac.js
-//let raf, recorder, actx, out;
+const audio = new Audio();
+if (typeof NHAC !== 'undefined') audio.src = NHAC;     // nhạc nền trong file nhac.js
+let raf, recorder, actx, out;
 
 const audio = new Audio();
 // nhac.js có thể chứa một bài hoặc danh sách bài: mỗi lần mở chọn ngẫu nhiên, không trùng lần trước
